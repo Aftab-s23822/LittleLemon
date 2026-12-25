@@ -21,4 +21,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('knox.urls')),
     path('api/', include('restaurant.urls')),
+    path('restaurant/', include('restaurant.urls')),
+    
 ]
