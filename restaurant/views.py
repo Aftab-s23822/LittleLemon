@@ -1,5 +1,6 @@
 
 from django.contrib.auth import authenticate
+from django.shortcuts import render
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
@@ -59,3 +60,5 @@ def booking_list(request):
         })
 
     return Response(data)
+def index(request):
+    return render(request, 'index.html',{})
