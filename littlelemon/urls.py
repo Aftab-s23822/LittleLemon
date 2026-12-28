@@ -12,9 +12,8 @@ urlpatterns = [
     path('', RedirectView.as_view(url='/restaurant/', permanent=False)),
     path('admin/', admin.site.urls),
     path('api/auth/', include('knox.urls')),
-    path('api/', include('restaurant.urls')),
-    path('restaurant/', include('restaurant.urls')),
     path('restaurant/booking/', include(router.urls)),
-    path("auth/", include('djoser.urls')),
-    path("auth/", include('djoser.urls.authtoken')),
+    path('restaurant/', include('restaurant.urls')),
+    path('auth/', include('djoser.urls')),
+    path('auth/', include('djoser.urls.authtoken')),
 ]
