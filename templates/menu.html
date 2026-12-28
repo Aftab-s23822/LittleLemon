@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menu - Little Lemon</title>
+    <link rel="stylesheet" href="{% static 'restaurant/css/style.css' %}" />
+  </head>
+  <body>
+    <header>
+      <img src="{% static 'restaurant/img/logo.png' %}" alt="Little Lemon logo" />
+    </header>
+    <nav>
+      <ul>
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'menu-page' %}">Menu</a></li>
+        <li><a href="{% url 'book' %}">Book</a></li>
+      </ul>
+    </nav>
+    <main>
+      <section>
+        <h1>Our Menu</h1>
+        {% if items %}
+          <ul>
+            {% for item in items %}
+              <li>
+                <strong>{{ item }}</strong>
+                {% if item.price %} - ${{ item.price }}{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No menu items found yet.</p>
+        {% endif %}
+        <p>
+          API View: <a href="{% url 'menu-items' %}">Open Menu API (/restaurant/menu/)</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

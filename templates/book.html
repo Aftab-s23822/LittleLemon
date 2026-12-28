@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book a Table - Little Lemon</title>
+    <link rel="stylesheet" href="{% static 'restaurant/css/style.css' %}" />
+  </head>
+  <body>
+    <header>
+      <img src="{% static 'restaurant/img/logo.png' %}" alt="Little Lemon logo" />
+    </header>
+    <nav>
+      <ul>
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'menu-page' %}">Menu</a></li>
+        <li><a href="{% url 'book' %}">Book</a></li>
+      </ul>
+    </nav>
+    <main>
+      <section>
+        <h1>Table Booking Options</h1>
+        <ul>
+          <li>
+            <a href="/restaurant/booking/tables/">Tables API (DRF ViewSet)</a>
+          </li>
+          <li>
+            <a href="{% url 'bookings' %}">Bookings List View</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

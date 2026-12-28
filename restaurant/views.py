@@ -16,7 +16,7 @@ from .serializers import BookingSerializer, MenuSerializer
 def protected_view(request):
     return Response({
         'message': 'Welcome! You are authenticated.',
-        'username': request.user.username
+        'username': request.user.username,
     })
 
 
@@ -32,12 +32,12 @@ def login_view(request):
         token = AuthToken.objects.create(user)[1]
         return Response({
             'token': token,
-            'username': user.username
+            'username': user.username,
         })
 
     return Response(
         {'error': 'Invalid username or password'},
-        status=status.HTTP_401_UNAUTHORIZED
+        status=status.HTTP_401_UNAUTHORIZED,
     )
 
 
@@ -62,9 +62,22 @@ def booking_list(request):
     return Response(data)
 
 
-# Home page template view
+# HTML template views
 def index(request):
     return render(request, 'index.html', {})
+
+
+def about(request):
+    return render(request, 'about.html', {})
+
+
+def menu_page(request):
+    items = Menu.objects.all()
+    return render(request, 'menu.html', {'items': items})
+
+
+def booking_page(request):
+    return render(request, 'book.html', {})
 
 
 # Menu API views
